@@ -19,7 +19,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../utils/enum.dart';
 
@@ -37,9 +37,9 @@ class TooltipActionConfig {
     this.mainAxisSize = MainAxisSize.max,
     this.textBaseline,
   }) : assert(
-          crossAxisAlignment != CrossAxisAlignment.stretch,
-          'Can not use stretch as height is unbounded',
-        );
+         crossAxisAlignment != CrossAxisAlignment.stretch,
+         'Can not use stretch as height is unbounded',
+       );
 
   /// Defines tooltip action widget position. It can be inside the tooltip
   /// widget or outside.
@@ -79,12 +79,12 @@ class TooltipActionConfig {
 
   @override
   int get hashCode => Object.hashAllUnordered([
-        alignment,
-        actionGap,
-        position,
-        gapBetweenContentAndAction,
-        crossAxisAlignment,
-        textBaseline,
-        mainAxisSize,
-      ]);
+    alignment,
+    actionGap,
+    position,
+    gapBetweenContentAndAction,
+    crossAxisAlignment,
+    textBaseline,
+    mainAxisSize,
+  ]);
 }

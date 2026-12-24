@@ -19,7 +19,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class FloatingActionWidget extends StatelessWidget {
   /// A widget that displays a floating action button that doesn't animate
@@ -172,9 +172,10 @@ class FloatingActionWidget extends StatelessWidget {
       width: width,
       height: height,
       child: Material(
-          type: MaterialType.transparency,
-          color: Colors.transparent,
-          child: child),
+        type: MaterialType.transparency,
+        color: Colors.transparent,
+        child: child,
+      ),
     );
   }
 }

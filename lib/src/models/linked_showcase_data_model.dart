@@ -49,9 +49,9 @@ class LinkedShowcaseDataModel {
 
   @override
   int get hashCode => Object.hash(
-        rect,
-        radius,
-        overlayPadding,
-        isCircle,
-      );
+    rect,
+    radius,
+    overlayPadding,
+    isCircle,
+  );
 }

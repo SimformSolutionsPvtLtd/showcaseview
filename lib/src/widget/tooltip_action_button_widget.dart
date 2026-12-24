@@ -19,7 +19,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../models/tooltip_action_button.dart';
 import '../showcase/showcase_view.dart';
@@ -51,7 +51,8 @@ class TooltipActionButtonWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    final child = config.button ??
+    final child =
+        config.button ??
         MouseRegion(
           cursor: SystemMouseCursors.click,
           child: GestureDetector(

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Container for captured inherited widget data from showcase's context.
 class FlutterInheritedData {

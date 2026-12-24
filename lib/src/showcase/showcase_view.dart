@@ -22,7 +22,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../models/tooltip_action_button.dart';
 import '../models/tooltip_action_config.dart';
@@ -488,8 +488,9 @@ class ShowcaseView {
   ShowcaseView _findEnclosingShowcaseView(
     List<GlobalKey<State<StatefulWidget>>> widgetIds,
   ) {
-    final currentScopeControllers =
-        ShowcaseService.instance.getControllers(scope: scope);
+    final currentScopeControllers = ShowcaseService.instance.getControllers(
+      scope: scope,
+    );
     final keysNotInCurrentScope = {
       for (final key in widgetIds)
         if (!currentScopeControllers.containsKey(key)) key: true,

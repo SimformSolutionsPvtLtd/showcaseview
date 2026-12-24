@@ -22,7 +22,7 @@
 
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../models/linked_showcase_data_model.dart';
 import '../showcase/showcase.dart';
@@ -145,7 +145,8 @@ class OverlayManager {
     }
 
     final showcaseView = ShowcaseView.getNamed(_currentScope);
-    final controllers = ShowcaseService.instance
+    final controllers =
+        ShowcaseService.instance
             .getControllers(
               scope: showcaseView.scope,
             )[showcaseView.getActiveShowcaseKey]
@@ -172,12 +173,13 @@ class OverlayManager {
     }
 
     final backgroundContainer = ColoredBox(
-      color: (firstController.showcaseView.overlayColor ??
-              firstShowcaseConfig.overlayColor)
-          .reduceOpacity(
-        (firstController.showcaseView.overlayOpacity ??
-            firstShowcaseConfig.overlayOpacity),
-      ),
+      color:
+          (firstController.showcaseView.overlayColor ??
+                  firstShowcaseConfig.overlayColor)
+              .reduceOpacity(
+                (firstController.showcaseView.overlayOpacity ??
+                    firstShowcaseConfig.overlayOpacity),
+              ),
       child: const Align(),
     );
 

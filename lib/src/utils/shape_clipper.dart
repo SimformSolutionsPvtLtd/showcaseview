@@ -23,7 +23,7 @@
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../models/linked_showcase_data_model.dart';
 import 'constants.dart';
@@ -88,16 +88,15 @@ class ShapeClipper extends CustomClipper<ui.Path> {
       mainObjectPath = Path.combine(
         PathOperation.difference,
         mainObjectPath,
-        Path()
-          ..addRRect(
-            RRect.fromRectAndCorners(
-              rect,
-              topLeft: (widgetInfo.radius?.topLeft ?? customRadius),
-              topRight: (widgetInfo.radius?.topRight ?? customRadius),
-              bottomLeft: (widgetInfo.radius?.bottomLeft ?? customRadius),
-              bottomRight: (widgetInfo.radius?.bottomRight ?? customRadius),
-            ),
+        Path()..addRRect(
+          RRect.fromRectAndCorners(
+            rect,
+            topLeft: (widgetInfo.radius?.topLeft ?? customRadius),
+            topRight: (widgetInfo.radius?.topRight ?? customRadius),
+            bottomLeft: (widgetInfo.radius?.bottomLeft ?? customRadius),
+            bottomRight: (widgetInfo.radius?.bottomRight ?? customRadius),
           ),
+        ),
       );
     }
 

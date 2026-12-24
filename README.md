@@ -57,6 +57,11 @@ dependencies:
   showcaseview: <latest-version>
 ```
 
+Version 6.0.0 and above requires Flutter 3.47.0 (Dart 3.13.0) or later and is designed for apps
+that use [`material_ui`](https://pub.dev/packages/material_ui) or
+[`cupertino_ui`](https://pub.dev/packages/cupertino_ui). Other apps have limitations, described in the
+[migration guide](https://github.com/SimformSolutionsPvtLtd/showcaseview/blob/master/doc/documentation.md#migration-guide-for-release-600).
+
 ## Support
 
 For questions, issues, or feature requests, [create an issue](https://github.com/SimformSolutionsPvtLtd/showcaseview/issues) on GitHub or reach out via the GitHub Discussions tab. We're happy to help and encourage community contributions.

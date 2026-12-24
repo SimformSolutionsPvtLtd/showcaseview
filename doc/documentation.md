@@ -261,7 +261,7 @@ ShowcaseView.get().unregister();
 Here's a complete basic example:
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:showcaseview/showcaseview.dart';
 
 void main() {
@@ -433,8 +433,6 @@ Use `Showcase.withWidget` to create a completely custom tooltip:
 ```dart
 Showcase.withWidget(
   key: _customKey,
-  height: 80,
-  width: 140,
   targetShapeBorder: CircleBorder(),
   container: Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -459,19 +457,19 @@ Showcase(
   description: 'This showcase has action buttons',
   tooltipActions: [
     TooltipActionButton(
-      type: TooltipActionButtonType.previous,
+      type: TooltipDefaultActionType.previous,
       backgroundColor: Colors.blue,
       textStyle: TextStyle(color: Colors.white),
       name: 'Previous',
     ),
     TooltipActionButton(
-      type: TooltipActionButtonType.next,
+      type: TooltipDefaultActionType.next,
       backgroundColor: Colors.green,
       textStyle: TextStyle(color: Colors.white),
       name: 'Next',
     ),
     TooltipActionButton(
-      type: TooltipActionButtonType.skip,
+      type: TooltipDefaultActionType.skip,
       backgroundColor: Colors.red,
       textStyle: TextStyle(color: Colors.white),
       name: 'Skip',
@@ -494,7 +492,7 @@ Showcase(
   key: _floatingKey,
   title: 'With Floating Widget',
   description: 'This showcase has a floating widget',
-  floatingActionWidget: (_) => Positioned(
+  floatingActionWidget: FloatingActionWidget(
     bottom: 20,
     right: 20,
     child: ElevatedButton(
@@ -607,20 +605,20 @@ You can also add and remove event callbacks dynamically at runtime. This is part
 Add or remove callbacks that trigger when each showcase step starts:
 
 ```dart
-// Add a callback for when each showcase step completes
-ShowcaseView.get().addOnstartCallback((index, key) {
+// Add a callback for when each showcase step starts
+ShowcaseView.get().addOnStartCallback((index, key) {
   print('Showcase step $index started with key: $key');
   // Perform custom actions here
 });
 
 // Remove a previously added callback
-ShowcaseView.get().removeOnstartCallback(callbackFunction);
+ShowcaseView.get().removeOnStartCallback(callbackFunction);
 ```
 
 **Example with named scope:**
 
 ```dart
-ShowcaseView.getNamed('profile').addOnstartCallback((index, key) {
+ShowcaseView.getNamed('profile').addOnStartCallback((index, key) {
   print('Profile showcase started at step $index');
 });
 ```
@@ -724,7 +722,7 @@ When a scope name is provided, all the operations like startShowCase, dismiss, e
 performed using that scope name, i.e.
 
 ```dart
-  ShowcaseView.get(scope: 'profile').startShowCase([_one, _two, _three]);
+  ShowcaseView.getNamed('profile').startShowCase([_one, _two, _three]);
 ```
 
 > If multiple scopes are registered with same name then the last registering scope would be 
@@ -754,6 +752,106 @@ changes.
 # Migration Guides
 
 This document provides guidance for migrating between different versions of the ShowCaseView package.
+
+## Migration guide for release 6.0.0
+
+The 6.0.0 release uses the standalone `material_ui` and `cupertino_ui` packages instead of the
+deprecated Material and Cupertino libraries in the Flutter SDK. The showcaseview API is unchanged.
+
+1. Upgrade to Flutter 3.47.0 (Dart 3.13.0) or later.
+2. If your app depends on `intl`, allow version 0.20.3 or later.
+3. Migrate your app to `material_ui` and `cupertino_ui`:
+
+   ```bash
+   dart fix --apply --code=migrate_design_widgets
+   ```
+
+### Which case are you?
+
+In this guide, "legacy" means widgets from `package:flutter/material.dart` or
+`package:flutter/cupertino.dart`.
+
+| Your app uses | Your tooltip content | What to do |
+|---|---|---|
+| `material_ui` or `cupertino_ui` | Default tooltip, or widgets from these packages | Nothing else, but see the `CupertinoApp` note below |
+| `material_ui` or `cupertino_ui` | A legacy widget, for example from a package that has not migrated | See [App migrated, but a package is not](#app-migrated-but-a-package-is-not) |
+| Legacy widgets | Anything | Stay on showcaseview 5.x, or see [App not migrated yet](#app-not-migrated-yet) |
+
+If your app uses `CupertinoApp` and your tooltip content includes `material_ui` widgets such as
+`TextField`, also set `localizationsDelegates: GlobalMaterialLocalizations.delegates` on the
+`CupertinoApp`. Otherwise they throw "No MaterialLocalizations found".
+
+The deprecated `ShowCaseWidget` still works in 6.0.0. It will be removed in 7.0.0, so we recommend
+moving to `ShowcaseView`, as described in the
+[5.x.x migration guide](#migration-guide-for-release-5xx).
+
+### App migrated, but a package is not
+
+This is for apps that use `material_ui` but show a widget from another package that still uses
+`package:flutter/material.dart`. Do both of these:
+
+1. Add `MaterialUiCompatibilityBridge` to your app. This fixes "No MaterialLocalizations found".
+2. Wrap the tooltip content in the legacy `Material` widget. This fixes "No Material widget found".
+
+```dart
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as legacy;
+import 'package:material_ui/material_ui.dart';
+
+MaterialApp(
+  // ignore: deprecated_member_use
+  builder: (context, child) => MaterialUiCompatibilityBridge(child: child!),
+  home: MyPage(),
+)
+
+Showcase.withWidget(
+  key: _customKey,
+  container: legacy.Material(
+    type: legacy.MaterialType.transparency,
+    child: WidgetFromLegacyPackage(),
+  ),
+  child: Icon(Icons.star),
+)
+```
+
+The bridge and the legacy import are both marked as deprecated because they are meant to be temporary,
+so the `ignore` comments are expected. Once that other package releases a version that uses
+`material_ui`, update to it and remove the bridge, the wrapper and the legacy import.
+
+If the content only uses legacy Cupertino widgets, use `CupertinoUiCompatibilityBridge` from
+`cupertino_ui` instead. It does not need the `Material` wrapper.
+
+### App not migrated yet
+
+We recommend staying on showcaseview 5.x until your app is migrated. If you use 6.0.0 anyway:
+
+- **Set tooltip styles yourself.** showcaseview cannot read your app's theme, so it uses default text
+  styles and button colors. Use `titleTextStyle`, `descTextStyle` and
+  `TooltipActionButton.backgroundColor` to change them.
+- **Wrap custom content in `Material`.** Otherwise widgets such as `InkWell`, `ListTile` and
+  `TextField` throw "No Material widget found" inside `Showcase.withWidget`,
+  `FloatingActionWidget` or `TooltipActionButton.custom`.
+
+  ```dart
+  import 'package:flutter/material.dart';
+
+  Showcase.withWidget(
+    key: _customKey,
+    container: Material(
+      type: MaterialType.transparency,
+      child: InkWell(onTap: () {}, child: Text('Custom Tooltip')),
+    ),
+    child: Icon(Icons.star),
+  )
+  ```
+
+`MaterialUiCompatibilityBridge` does not help in this case. It only works in apps that use
+`material_ui`.
+
+### More information
+
+See the [Flutter migration guide](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui)
+for details.
 
 ## Migration guide for release 5.x.x
 
@@ -829,6 +927,9 @@ class MyPageState extends State<MyPage> {
 
 ### After (5.0.0+)
 
+> **Note:** From 6.0.0, import `package:material_ui/material_ui.dart` instead of
+> `package:flutter/material.dart`.
+
 ```dart
 import 'package:flutter/material.dart';
 import 'package:showcaseview/showcaseview.dart';
@@ -881,6 +982,26 @@ class MyPageState extends State<MyPage> {
 
   void onClose() {
     ShowcaseView.get().dismiss();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Column(
+        children: [
+          Showcase(
+            key: _one,
+            description: 'First step',
+            child: const Text('One'),
+          ),
+          Showcase(
+            key: _two,
+            description: 'Second step',
+            child: const Text('Two'),
+          ),
+        ],
+      ),
+    );
   }
 }
 ```
@@ -942,6 +1063,13 @@ ShowCaseWidget(
 ```
 
 ## Breaking Changes History
+
+### 6.0.0
+- Migrated to the `material_ui` and `cupertino_ui` packages
+- Raised the minimum versions to Flutter 3.47.0 and Dart 3.13.0
+
+### 5.0.0
+- Replaced `ShowCaseWidget.of(context)` with `ShowcaseView.register()` and `ShowcaseView.get()`
 
 ### 4.0.0
 - Renamed `titleAlignment` to `titleTextAlign`

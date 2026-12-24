@@ -1,7 +1,7 @@
 import 'dart:developer';
 
 import 'package:example/detailscreen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:showcaseview/showcaseview.dart';
 
@@ -243,16 +243,17 @@ class _MailPageState extends State<MailPage> {
                                         );
                                         ShowcaseView.get()
                                             .hideFloatingActionWidgetForKeys([
-                                          _firstShowcaseWidget,
-                                          _lastShowcaseWidget
-                                        ]);
+                                              _firstShowcaseWidget,
+                                              _lastShowcaseWidget,
+                                            ]);
                                       },
                                       tooltipActionConfig:
                                           const TooltipActionConfig(
-                                        alignment: MainAxisAlignment.end,
-                                        position: TooltipActionPosition.outside,
-                                        gapBetweenContentAndAction: 10,
-                                      ),
+                                            alignment: MainAxisAlignment.end,
+                                            position:
+                                                TooltipActionPosition.outside,
+                                            gapBetweenContentAndAction: 10,
+                                          ),
                                       child: GestureDetector(
                                         onTap: () =>
                                             debugPrint('menu button clicked'),
@@ -290,8 +291,7 @@ class _MailPageState extends State<MailPage> {
                       targetPadding: const EdgeInsets.all(5),
                       key: _two,
                       title: 'Profile',
-                      description:
-                          "Tap to see profile which contains user's name, profile picture, mobile number and country",
+                      description: "Tap to see profile which contains user's name, profile picture, mobile number and country",
                       tooltipBackgroundColor: Theme.of(context).primaryColor,
                       textColor: Colors.white,
                       floatingActionWidget: FloatingActionWidget(
@@ -352,7 +352,7 @@ class _MailPageState extends State<MailPage> {
                     ),
                     const SizedBox(
                       width: 12,
-                    )
+                    ),
                   ],
                 ),
                 const SizedBox(
@@ -426,7 +426,7 @@ class _MailPageState extends State<MailPage> {
                 _two,
                 _three,
                 _four,
-                _lastShowcaseWidget
+                _lastShowcaseWidget,
               ]);
             });
           },
@@ -438,8 +438,12 @@ class _MailPageState extends State<MailPage> {
     );
   }
 
-  GestureDetector showcaseMailTile(GlobalKey<State<StatefulWidget>> key,
-      bool showCaseDetail, BuildContext context, Mail mail) {
+  GestureDetector showcaseMailTile(
+    GlobalKey<State<StatefulWidget>> key,
+    bool showCaseDetail,
+    BuildContext context,
+    Mail mail,
+  ) {
     return GestureDetector(
       onTap: navigateToDetailScreen,
       child: Container(
@@ -560,12 +564,12 @@ class Mail {
 }
 
 class MailTile extends StatelessWidget {
-  const MailTile(
-      {required this.mail,
-      this.showCaseDetail = false,
-      this.showCaseKey,
-      Key? key})
-      : super(key: key);
+  const MailTile({
+    required this.mail,
+    this.showCaseDetail = false,
+    this.showCaseKey,
+    Key? key,
+  }) : super(key: key);
   final bool showCaseDetail;
   final GlobalKey<State<StatefulWidget>>? showCaseKey;
   final Mail mail;
@@ -645,7 +649,7 @@ class MailTile extends StatelessWidget {
                           ),
                           const Text(
                             "Your sender's profile",
-                          )
+                          ),
                         ],
                       ),
                     ),
@@ -689,7 +693,7 @@ class MailTile extends StatelessWidget {
                       ),
                     ],
                   ),
-                )
+                ),
               ],
             ),
           ),

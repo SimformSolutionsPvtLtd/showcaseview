@@ -79,8 +79,9 @@ class ShowcaseService {
 
     // If we're removing the current scope, pop it from the stack
     _scopeStack.removeFirstWhere((existingScope) => existingScope == scope);
-    currentScope =
-        _scopeStack.isEmpty ? Constants.initialScope : _scopeStack.last;
+    currentScope = _scopeStack.isEmpty
+        ? Constants.initialScope
+        : _scopeStack.last;
 
     return scope;
   }
@@ -125,8 +126,7 @@ class ShowcaseService {
   /// key is the controller ID.
   Map<GlobalKey, Map<int, ShowcaseController>> getControllers({
     required String scope,
-  }) =>
-      getScope(scope: scope).controllers;
+  }) => getScope(scope: scope).controllers;
 
   /// Returns whether a [Showcase] registered with the given [key] is currently
   /// mounted in the widget tree for the given [scope].
@@ -175,8 +175,7 @@ class ShowcaseService {
     required GlobalKey key,
     required int id,
     required String scope,
-  }) =>
-      _showcaseViews[scope]?.controllers[key]?.remove(id);
+  }) => _showcaseViews[scope]?.controllers[key]?.remove(id);
 
   /// Returns showcase controller for given key and ID.
   /// Throws assertion error if controller not found.
@@ -199,6 +198,5 @@ class ShowcaseService {
     required GlobalKey key,
     required int id,
     required String scope,
-  }) =>
-      _showcaseViews[scope]?.controllers[key]?[id];
+  }) => _showcaseViews[scope]?.controllers[key]?[id];
 }
