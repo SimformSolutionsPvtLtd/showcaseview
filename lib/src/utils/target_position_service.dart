@@ -22,7 +22,7 @@
 
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 class TargetPositionService {
   /// A service class that handles positioning calculations for showcase

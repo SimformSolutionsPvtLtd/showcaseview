@@ -20,11 +20,8 @@ jobs:
       - name: Install Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.41.0'
+          flutter-version: '3.47.0'
           cache: true
-          cache-key: 'flutter-macos-stable-3.41.0-apple'
-          cache-path: '${{ runner.tool_cache }}/flutter/macos-stable-3.41.0-apple'
-          pub-cache-key: 'flutter-pub-macos-stable-3.41.0-apple'
 
       - name: Install dependencies
         run: flutter pub get
@@ -32,5 +29,7 @@ jobs:
         run: dart format --set-exit-if-changed .
       - name: Code Analyse
         run: dart analyze
+      - name: Run Tests
+        run: flutter test
       - name: Check Publish Warnings
         run: flutter pub publish --dry-run

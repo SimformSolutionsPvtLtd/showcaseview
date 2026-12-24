@@ -329,9 +329,11 @@ class ShowcaseController {
                   ? _getOnTooltipTap
                   : null,
               tooltipPadding: config.tooltipPadding,
-              disableMovingAnimation: config.disableMovingAnimation ??
+              disableMovingAnimation:
+                  config.disableMovingAnimation ??
                   showcaseView.disableMovingAnimation,
-              disableScaleAnimation: (config.disableScaleAnimation ??
+              disableScaleAnimation:
+                  (config.disableScaleAnimation ??
                       showcaseView.disableScaleAnimation) ||
                   config.container != null,
               movingAnimationDuration: config.movingAnimationDuration,
@@ -410,9 +412,9 @@ class ShowcaseController {
     return [
       for (var i = 0; i < actionDataLength; i++)
         if (doesHaveLocalActions ||
-            !actionData[i]
-                .hideActionWidgetForShowcase
-                .contains(config.showcaseKey))
+            !actionData[i].hideActionWidgetForShowcase.contains(
+              config.showcaseKey,
+            ))
           // TODO: Switch to using spacing in [ActionWidget].
           Padding(
             padding: EdgeInsetsDirectional.only(

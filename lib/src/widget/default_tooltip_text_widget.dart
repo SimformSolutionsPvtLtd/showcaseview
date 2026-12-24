@@ -19,7 +19,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class DefaultTooltipTextWidget extends StatelessWidget {
   const DefaultTooltipTextWidget({
@@ -51,10 +51,9 @@ class DefaultTooltipTextWidget extends StatelessWidget {
           text,
           textAlign: textAlign,
           textDirection: textDirection,
-          style: textStyle ??
-              Theme.of(context)
-                  .textTheme
-                  .titleSmall
+          style:
+              textStyle ??
+              Theme.of(context).textTheme.titleSmall
                   ?.merge(TextStyle(color: textColor)),
         ),
       ),

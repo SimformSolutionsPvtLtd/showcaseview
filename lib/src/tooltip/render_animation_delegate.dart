@@ -32,10 +32,10 @@ typedef PaintChildCallBack = void Function(RenderObject child, Offset offset);
 /// A delegate for handling tooltip animations including scaling and movement.
 class _RenderAnimationDelegate extends _RenderPositionDelegate {
   _RenderAnimationDelegate({
-    required AnimationController scaleController,
-    required AnimationController moveController,
-    required Animation<double> scaleAnimation,
-    required Animation<double> moveAnimation,
+    required this._scaleController,
+    required this._moveController,
+    required this._scaleAnimation,
+    required this._moveAnimation,
     required this.scaleAlignment,
     required super.targetPosition,
     required super.targetSize,
@@ -49,10 +49,7 @@ class _RenderAnimationDelegate extends _RenderPositionDelegate {
     required super.targetPadding,
     required super.showcaseOffset,
     required super.targetTooltipGap,
-  })  : _scaleController = scaleController,
-        _moveController = moveController,
-        _scaleAnimation = scaleAnimation,
-        _moveAnimation = moveAnimation {
+  }) {
     // Add listeners to trigger repaint when animations change.
     _scaleAnimation.addListener(_throttledMarkNeedsPaint);
     _moveAnimation.addListener(_throttledMarkNeedsPaint);
@@ -214,9 +211,10 @@ class _RenderAnimationDelegate extends _RenderPositionDelegate {
       // with scrollable showcase views inside withWidget. pushTransform ensures
       // proper compositing and boundary handling for scrollable content.
       // Create transformation matrix
+      final scale = _scaleAnimation.value;
       final transform = Matrix4.identity()
-        ..translate(scaleOrigin.dx, scaleOrigin.dy)
-        ..scale(_scaleAnimation.value);
+        ..translateByDouble(scaleOrigin.dx, scaleOrigin.dy, 0, 1)
+        ..scaleByDouble(scale, scale, scale, 1);
 
       // Paint children with transform
       // Using pushTransform instead of direct canvas operations to maintain
@@ -261,11 +259,9 @@ class _RenderAnimationDelegate extends _RenderPositionDelegate {
         -scaleOrigin.dx + childParentData.offset.dx + halfChildWidth,
         -scaleOrigin.dy + childParentData.offset.dy + halfChildHeight,
       )
-
       // Step 2: Apply additional movement offset
       // This adjusts the arrow position based on the provided moveOffset
       ..translate(moveOffset.dx, moveOffset.dy)
-
       // Step 3: Rotate the canvas based on the tooltip's rotation angle
       // This orients the arrow in the correct direction
       ..rotate(tooltipPosition.rotationAngle);

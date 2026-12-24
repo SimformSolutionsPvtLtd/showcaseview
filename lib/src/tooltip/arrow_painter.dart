@@ -45,16 +45,16 @@ class _ArrowPainter extends CustomPainter {
     this.strokeColor = Colors.black,
     this.strokeWidth = Constants.arrowStrokeWidth,
     this.paintingStyle = PaintingStyle.fill,
-  })  : _paint = Paint()
-          ..color = strokeColor
-          ..strokeWidth = strokeWidth
-          ..style = paintingStyle,
-        // Cache the triangle path since it never changes
-        _path = Path()
-          ..moveTo(0, Constants.arrowHeight)
-          ..lineTo(Constants.arrowWidth * 0.5, 0)
-          ..lineTo(Constants.arrowWidth, Constants.arrowHeight)
-          ..lineTo(0, Constants.arrowHeight);
+  }) : _paint = Paint()
+         ..color = strokeColor
+         ..strokeWidth = strokeWidth
+         ..style = paintingStyle,
+       // Cache the triangle path since it never changes
+       _path = Path()
+         ..moveTo(0, Constants.arrowHeight)
+         ..lineTo(Constants.arrowWidth * 0.5, 0)
+         ..lineTo(Constants.arrowWidth, Constants.arrowHeight)
+         ..lineTo(0, Constants.arrowHeight);
 
   final Color strokeColor;
   final PaintingStyle paintingStyle;
@@ -64,9 +64,9 @@ class _ArrowPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) => canvas.drawPath(
-        _path,
-        _paint,
-      );
+    _path,
+    _paint,
+  );
 
   @override
   bool shouldRepaint(covariant _ArrowPainter oldDelegate) {

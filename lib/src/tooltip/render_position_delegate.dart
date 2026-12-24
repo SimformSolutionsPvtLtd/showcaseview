@@ -277,7 +277,8 @@ class _RenderPositionDelegate extends RenderBox
   void _determineTooltipPosition(double tooltipHeight) {
     // Use provided position or Try positions in priority order:
     // bottom, top, left, right
-    tooltipPosition = position ??
+    tooltipPosition =
+        position ??
         _getSuitablePosition(_toolTipBoxSize, tooltipHeight).calculate();
   }
 
@@ -327,17 +328,18 @@ class _RenderPositionDelegate extends RenderBox
     required double tooltipHeight,
     required bool isLeftEdge,
   }) {
-    final edgePosition =
-        isLeftEdge ? TooltipPosition.left : TooltipPosition.right;
+    final edgePosition = isLeftEdge
+        ? TooltipPosition.left
+        : TooltipPosition.right;
 
     // Calculate minimum width that would fit
     final minWidth = isLeftEdge
         ? targetPosition.dx -
-            showcaseOffset.dx -
-            screenEdgePadding -
-            targetTooltipGap -
-            targetPadding.left -
-            _getArrowPadding
+              showcaseOffset.dx -
+              screenEdgePadding -
+              targetTooltipGap -
+              targetPadding.left -
+              _getArrowPadding
         : screenSize.width - screenEdgePadding - _xOffset - targetPadding.right;
 
     if ((isLeftEdge && tooltipPosition.isLeft) ||
@@ -345,7 +347,8 @@ class _RenderPositionDelegate extends RenderBox
       final optimalPosition = _getOptimalPositionForConstraint(
         currentPosition: edgePosition,
         tooltipHeight: tooltipHeight,
-        canResize: minWidth > Constants.minimumToolTipWidth &&
+        canResize:
+            minWidth > Constants.minimumToolTipWidth &&
             minWidth > _minimumActionBoxSize.width,
       );
 
@@ -438,8 +441,10 @@ class _RenderPositionDelegate extends RenderBox
     // Second preference: check opposite direction
     final oppositePosition = currentPosition.opposite;
 
-    final suitablePosition =
-        _getSuitablePosition(_toolTipBoxSize, tooltipHeight);
+    final suitablePosition = _getSuitablePosition(
+      _toolTipBoxSize,
+      tooltipHeight,
+    );
 
     if (suitablePosition.checkFor(oppositePosition)) return oppositePosition;
 
@@ -471,7 +476,8 @@ class _RenderPositionDelegate extends RenderBox
 
   /// Recalculate max height based on new width constraints
   void _recalculateMaxHeight() {
-    _maxHeight = TooltipLayoutSlot.tooltipBox.getObjectManager?.customRenderBox
+    _maxHeight =
+        TooltipLayoutSlot.tooltipBox.getObjectManager?.customRenderBox
             .getDryLayout(BoxConstraints.tightFor(width: _maxWidth))
             .height ??
         0;
@@ -491,8 +497,9 @@ class _RenderPositionDelegate extends RenderBox
     required double tooltipHeight,
     required bool isTopEdge,
   }) {
-    final edgePosition =
-        isTopEdge ? TooltipPosition.top : TooltipPosition.bottom;
+    final edgePosition = isTopEdge
+        ? TooltipPosition.top
+        : TooltipPosition.bottom;
 
     if ((isTopEdge && tooltipPosition.isTop) ||
         (!isTopEdge && tooltipPosition.isBottom)) {
@@ -610,7 +617,8 @@ class _RenderPositionDelegate extends RenderBox
       case TooltipPosition.bottom:
         // Flip from bottom to top
         tooltipPosition = TooltipPosition.top;
-        _yOffset = targetPosition.dy -
+        _yOffset =
+            targetPosition.dy -
             _toolTipBoxSize.height -
             targetTooltipGap -
             _getArrowPadding -
@@ -619,7 +627,8 @@ class _RenderPositionDelegate extends RenderBox
       case TooltipPosition.top:
         // Flip from top to bottom
         tooltipPosition = TooltipPosition.bottom;
-        _yOffset = targetPosition.dy +
+        _yOffset =
+            targetPosition.dy +
             targetSize.height +
             targetTooltipGap +
             _getArrowPadding -
@@ -628,7 +637,8 @@ class _RenderPositionDelegate extends RenderBox
       case TooltipPosition.left:
         // Flip from left to right
         tooltipPosition = TooltipPosition.right;
-        _xOffset = targetPosition.dx +
+        _xOffset =
+            targetPosition.dx +
             targetSize.width +
             targetTooltipGap +
             _getArrowPadding -
@@ -637,7 +647,8 @@ class _RenderPositionDelegate extends RenderBox
       case TooltipPosition.right:
         // Flip from right to left
         tooltipPosition = TooltipPosition.left;
-        _xOffset = targetPosition.dx -
+        _xOffset =
+            targetPosition.dx -
             _toolTipBoxSize.width -
             targetTooltipGap -
             _getArrowPadding -
@@ -739,13 +750,13 @@ class _RenderPositionDelegate extends RenderBox
     // Position the action box differently based on tooltip direction
     TooltipLayoutSlot.actionBox.getObjectManager?.layoutParentData.offset =
         Offset(
-      _xOffset,
-      tooltipPosition.isTop
-          // For top tooltips, action box goes above content
-          ? _yOffset - _actionBoxSize.height - gapBetweenContentAndAction
-          // For other positions, action box goes below content
-          : _yOffset + _toolTipBoxSize.height + gapBetweenContentAndAction,
-    );
+          _xOffset,
+          tooltipPosition.isTop
+              // For top tooltips, action box goes above content
+              ? _yOffset - _actionBoxSize.height - gapBetweenContentAndAction
+              // For other positions, action box goes below content
+              : _yOffset + _toolTipBoxSize.height + gapBetweenContentAndAction,
+        );
   }
 
   /// Position the arrow element
@@ -817,42 +828,42 @@ class _RenderPositionDelegate extends RenderBox
 
     return switch (tooltipPosition) {
       TooltipPosition.bottom => Offset(
-          // Center horizontally below target
-          targetPosition.dx + centerDxForTooltip,
-          // Position below target with appropriate offset
-          // and add additional padding if arrow is shown
-          targetPosition.dy +
-              targetSize.height +
-              targetTooltipGap +
-              _getArrowPadding,
-        ),
+        // Center horizontally below target
+        targetPosition.dx + centerDxForTooltip,
+        // Position below target with appropriate offset
+        // and add additional padding if arrow is shown
+        targetPosition.dy +
+            targetSize.height +
+            targetTooltipGap +
+            _getArrowPadding,
+      ),
       TooltipPosition.top => Offset(
-          // Center horizontally above target
-          targetPosition.dx + centerDxForTooltip,
-          // Position above target with appropriate offset
-          targetPosition.dy -
-              toolTipBoxSize.height -
-              targetTooltipGap -
-              _getArrowPadding,
-        ),
+        // Center horizontally above target
+        targetPosition.dx + centerDxForTooltip,
+        // Position above target with appropriate offset
+        targetPosition.dy -
+            toolTipBoxSize.height -
+            targetTooltipGap -
+            _getArrowPadding,
+      ),
       TooltipPosition.left => Offset(
-          // Position to the left of target with appropriate offset
-          targetPosition.dx -
-              toolTipBoxSize.width -
-              targetTooltipGap -
-              _getArrowPadding,
-          // Center vertically beside target
-          targetPosition.dy + centerDyForTooltip,
-        ),
+        // Position to the left of target with appropriate offset
+        targetPosition.dx -
+            toolTipBoxSize.width -
+            targetTooltipGap -
+            _getArrowPadding,
+        // Center vertically beside target
+        targetPosition.dy + centerDyForTooltip,
+      ),
       TooltipPosition.right => Offset(
-          // Position to the right of target with appropriate offset
-          targetPosition.dx +
-              targetSize.width +
-              targetTooltipGap +
-              _getArrowPadding,
-          // Center vertically beside target
-          targetPosition.dy + centerDyForTooltip,
-        ),
+        // Position to the right of target with appropriate offset
+        targetPosition.dx +
+            targetSize.width +
+            targetTooltipGap +
+            _getArrowPadding,
+        // Center vertically beside target
+        targetPosition.dy + centerDyForTooltip,
+      ),
     };
   }
 
@@ -878,7 +889,8 @@ class _RenderPositionDelegate extends RenderBox
   ) {
     final arrowPadding = _getArrowPadding;
 
-    final isBottom = targetPosition.dy +
+    final isBottom =
+        targetPosition.dy +
             targetSize.height +
             totalHeight +
             targetTooltipGap +
@@ -886,21 +898,24 @@ class _RenderPositionDelegate extends RenderBox
             showcaseOffset.dy <=
         screenSize.height - screenEdgePadding;
 
-    final isTop = targetPosition.dy -
+    final isTop =
+        targetPosition.dy -
             totalHeight -
             targetTooltipGap -
             arrowPadding -
             showcaseOffset.dy >=
         screenEdgePadding;
 
-    final isLeft = targetPosition.dx -
+    final isLeft =
+        targetPosition.dx -
             tooltipSize.width -
             targetTooltipGap -
             arrowPadding -
             showcaseOffset.dx >=
         screenEdgePadding;
 
-    final isRight = targetPosition.dx +
+    final isRight =
+        targetPosition.dx +
             targetSize.width +
             tooltipSize.width +
             targetTooltipGap +

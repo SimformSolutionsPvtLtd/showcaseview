@@ -93,14 +93,22 @@ enum TooltipPosition {
     double toolTipSlideEndDistance,
   ) {
     return switch (this) {
-      TooltipPosition.top =>
-        Offset(0, (1 - animationValue) * -toolTipSlideEndDistance),
-      TooltipPosition.bottom =>
-        Offset(0, (1 - animationValue) * toolTipSlideEndDistance),
-      TooltipPosition.left =>
-        Offset((1 - animationValue) * -toolTipSlideEndDistance, 0),
-      TooltipPosition.right =>
-        Offset((1 - animationValue) * toolTipSlideEndDistance, 0),
+      TooltipPosition.top => Offset(
+        0,
+        (1 - animationValue) * -toolTipSlideEndDistance,
+      ),
+      TooltipPosition.bottom => Offset(
+        0,
+        (1 - animationValue) * toolTipSlideEndDistance,
+      ),
+      TooltipPosition.left => Offset(
+        (1 - animationValue) * -toolTipSlideEndDistance,
+        0,
+      ),
+      TooltipPosition.right => Offset(
+        (1 - animationValue) * toolTipSlideEndDistance,
+        0,
+      ),
     };
   }
 

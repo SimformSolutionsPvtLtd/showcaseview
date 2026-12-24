@@ -119,9 +119,9 @@ class _ToolTipWrapperState extends State<ToolTipWrapper>
     with TickerProviderStateMixin {
   late final AnimationController _movingAnimationController =
       AnimationController(
-    duration: widget.movingAnimationDuration,
-    vsync: this,
-  );
+        duration: widget.movingAnimationDuration,
+        vsync: this,
+      );
 
   late final Animation<double> _movingAnimation = CurvedAnimation(
     parent: _movingAnimationController,
@@ -130,10 +130,10 @@ class _ToolTipWrapperState extends State<ToolTipWrapper>
 
   late final AnimationController _scaleAnimationController =
       AnimationController(
-    duration: widget.scaleAnimationDuration,
-    vsync: this,
-    lowerBound: widget.disableScaleAnimation ? 1 : 0,
-  );
+        duration: widget.scaleAnimationDuration,
+        vsync: this,
+        lowerBound: widget.disableScaleAnimation ? 1 : 0,
+      );
   late final Animation<double> _scaleAnimation = CurvedAnimation(
     parent: _scaleAnimationController,
     curve: widget.scaleAnimationCurve,
@@ -199,7 +199,8 @@ class _ToolTipWrapperState extends State<ToolTipWrapper>
                   padding: widget.tooltipPadding,
                   decoration: BoxDecoration(
                     color: widget.tooltipBackgroundColor,
-                    borderRadius: widget.tooltipBorderRadius ??
+                    borderRadius:
+                        widget.tooltipBorderRadius ??
                         const BorderRadius.all(Radius.circular(8)),
                   ),
                   child: ToolTipContent(
@@ -233,20 +234,24 @@ class _ToolTipWrapperState extends State<ToolTipWrapper>
         targetPosition: targetPosition,
         targetSize: targetSize,
         position: widget.tooltipPosition,
-        screenSize: widget.showcaseController.rootWidgetSize ??
+        screenSize:
+            widget.showcaseController.rootWidgetSize ??
             MediaQuery.sizeOf(context),
         hasArrow: widget.showArrow,
         targetPadding: widget.targetPadding,
         scaleAlignment: widget.scaleAnimationAlignment,
-        hasSecondBox: widget.tooltipActions.isNotEmpty &&
+        hasSecondBox:
+            widget.tooltipActions.isNotEmpty &&
             (widget.tooltipActionConfig.position.isOutside ||
                 widget.container != null),
         toolTipSlideEndDistance: widget.toolTipSlideEndDistance,
         gapBetweenContentAndAction:
             widget.tooltipActionConfig.gapBetweenContentAndAction,
         screenEdgePadding: widget.toolTipMargin,
-        showcaseOffset: widget.showcaseController.rootRenderObject
-                ?.localToGlobal(Offset.zero) ??
+        showcaseOffset:
+            widget.showcaseController.rootRenderObject?.localToGlobal(
+              Offset.zero,
+            ) ??
             Offset.zero,
         targetTooltipGap: widget.targetTooltipGap,
         children: [

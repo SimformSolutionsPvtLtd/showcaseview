@@ -1,3 +1,16 @@
+## [6.0.0]
+
+- **BREAKING**: Migrated from `package:flutter/material.dart` and `package:flutter/cupertino.dart` to the
+  standalone [`material_ui`](https://pub.dev/packages/material_ui) and
+  [`cupertino_ui`](https://pub.dev/packages/cupertino_ui) packages. Apps should migrate to `material_ui`
+  too, otherwise tooltips will not pick up the app's theme and custom tooltip content that needs a
+  `Material` ancestor, such as `InkWell`, will throw. See the
+  [migration guide](https://github.com/SimformSolutionsPvtLtd/showcaseview/blob/master/doc/documentation.md#migration-guide-for-release-600).
+- **BREAKING**: Minimum supported versions are now Flutter 3.47.0 and Dart 3.13.0. Apps also need
+  `intl` 0.20.3 or later, which `material_ui` brings in through `flutter_localizations`.
+- The deprecated `ShowCaseWidget` is still available and will now be removed in 7.0.0 instead of 6.0.0.
+- Updated the example's Android build to Gradle 9.5.0, AGP 9.3.1, Kotlin 2.4.20 and compile SDK 36.
+
 ## 5.1.0
 
 - Fixed [#650](https://github.com/SimformSolutionsPvtLtd/showcaseview/issues/650) - Fix null-check crash in ShowcaseService.getController during didUpdateWidget. Fixed by @[vatsaltanna-simformsolutions](https://github.com/vatsaltanna-simformsolutions)

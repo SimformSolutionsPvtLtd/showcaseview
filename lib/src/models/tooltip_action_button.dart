@@ -20,7 +20,7 @@
  * SOFTWARE.
  */
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../showcaseview.dart';
 
@@ -64,16 +64,16 @@ class TooltipActionButton {
   const TooltipActionButton.custom({
     required this.button,
     this.hideActionWidgetForShowcase = const [],
-  })  : backgroundColor = null,
-        borderRadius = null,
-        textStyle = null,
-        padding = null,
-        leadIcon = null,
-        tailIcon = null,
-        type = null,
-        name = null,
-        onTap = null,
-        border = null;
+  }) : backgroundColor = null,
+       borderRadius = null,
+       textStyle = null,
+       padding = null,
+       leadIcon = null,
+       tailIcon = null,
+       type = null,
+       name = null,
+       onTap = null,
+       border = null;
 
   /// Background color for the action button.
   ///

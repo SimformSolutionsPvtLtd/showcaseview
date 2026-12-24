@@ -20,7 +20,7 @@
  * SOFTWARE.
  */
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../models/showcase_scope.dart';
 import '../models/tooltip_action_button.dart';
@@ -84,8 +84,10 @@ class Showcase extends StatefulWidget {
     this.movingAnimationDuration = const Duration(milliseconds: 2000),
     this.disableMovingAnimation,
     this.disableScaleAnimation,
-    this.tooltipPadding =
-        const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+    this.tooltipPadding = const EdgeInsets.symmetric(
+      vertical: 8,
+      horizontal: 8,
+    ),
     this.onToolTipClick,
     this.targetPadding = EdgeInsets.zero,
     this.blurValue,
@@ -114,34 +116,34 @@ class Showcase extends StatefulWidget {
     this.targetTooltipGap = 10,
     this.onTargetRectUpdate,
     this.scope,
-  })  : container = null,
-        showcaseKey = key,
-        assert(
-          title != null || description != null,
-          "title and description both can't be null. If you don't want to "
-          "provide those then use Showcase.withWidget() constructor",
-        ),
-        assert(
-          targetTooltipGap >= 0,
-          'targetTooltipGap must be greater than 0',
-        ),
-        assert(
-          overlayOpacity >= 0.0 && overlayOpacity <= 1.0,
-          'overlay opacity must be between 0 and 1.',
-        ),
-        assert(
-          onTargetClick == null || disposeOnTap != null,
-          "`disposeOnTap` is required if you're using `onTargetClick`",
-        ),
-        assert(
-          disposeOnTap == null || onTargetClick != null,
-          "`onTargetClick` is required if you're using `disposeOnTap`",
-        ),
-        assert(
-          onBarrierClick == null || disableBarrierInteraction == false,
-          "can't use `onBarrierClick` & `disableBarrierInteraction` property "
-          'at same time',
-        );
+  }) : container = null,
+       showcaseKey = key,
+       assert(
+         title != null || description != null,
+         "title and description both can't be null. If you don't want to "
+         "provide those then use Showcase.withWidget() constructor",
+       ),
+       assert(
+         targetTooltipGap >= 0,
+         'targetTooltipGap must be greater than 0',
+       ),
+       assert(
+         overlayOpacity >= 0.0 && overlayOpacity <= 1.0,
+         'overlay opacity must be between 0 and 1.',
+       ),
+       assert(
+         onTargetClick == null || disposeOnTap != null,
+         "`disposeOnTap` is required if you're using `onTargetClick`",
+       ),
+       assert(
+         disposeOnTap == null || onTargetClick != null,
+         "`onTargetClick` is required if you're using `disposeOnTap`",
+       ),
+       assert(
+         onBarrierClick == null || disableBarrierInteraction == false,
+         "can't use `onBarrierClick` & `disableBarrierInteraction` property "
+         'at same time',
+       );
 
   /// Creates a showcase with a completely custom tooltip widget.
   ///
@@ -205,55 +207,55 @@ class Showcase extends StatefulWidget {
     this.targetTooltipGap = 10,
     this.onTargetRectUpdate,
     this.scope,
-  })  : showArrow = false,
-        onToolTipClick = null,
-        scaleAnimationDuration = const Duration(milliseconds: 300),
-        scaleAnimationCurve = Curves.decelerate,
-        scaleAnimationAlignment = null,
-        disableScaleAnimation = null,
-        title = null,
-        description = null,
-        titleTextAlign = TextAlign.start,
-        descriptionTextAlign = TextAlign.start,
-        titleAlignment = Alignment.center,
-        descriptionAlignment = Alignment.center,
-        titleTextStyle = null,
-        descTextStyle = null,
-        tooltipBackgroundColor = Colors.white,
-        textColor = Colors.black,
-        tooltipBorderRadius = null,
-        tooltipPadding = const EdgeInsets.symmetric(vertical: 8),
-        titlePadding = null,
-        descriptionPadding = null,
-        titleTextDirection = null,
-        descriptionTextDirection = null,
-        showcaseKey = key,
-        assert(
-          container != null,
-          'A container widget must be provided with this constructor. If '
-          'default showcase is desired then use Showcase() constructor',
-        ),
-        assert(
-          targetTooltipGap >= 0,
-          'targetTooltipGap must be greater than 0',
-        ),
-        assert(
-          overlayOpacity >= 0.0 && overlayOpacity <= 1.0,
-          'overlay opacity must be between 0 and 1.',
-        ),
-        assert(
-          onTargetClick == null || disposeOnTap != null,
-          "`disposeOnTap` is required if you're using `onTargetClick`",
-        ),
-        assert(
-          disposeOnTap == null || onTargetClick != null,
-          "`onTargetClick` is required if you're using `disposeOnTap`",
-        ),
-        assert(
-          onBarrierClick == null || disableBarrierInteraction == false,
-          "can't use `onBarrierClick` & `disableBarrierInteraction` property "
-          'at same time',
-        );
+  }) : showArrow = false,
+       onToolTipClick = null,
+       scaleAnimationDuration = const Duration(milliseconds: 300),
+       scaleAnimationCurve = Curves.decelerate,
+       scaleAnimationAlignment = null,
+       disableScaleAnimation = null,
+       title = null,
+       description = null,
+       titleTextAlign = TextAlign.start,
+       descriptionTextAlign = TextAlign.start,
+       titleAlignment = Alignment.center,
+       descriptionAlignment = Alignment.center,
+       titleTextStyle = null,
+       descTextStyle = null,
+       tooltipBackgroundColor = Colors.white,
+       textColor = Colors.black,
+       tooltipBorderRadius = null,
+       tooltipPadding = const EdgeInsets.symmetric(vertical: 8),
+       titlePadding = null,
+       descriptionPadding = null,
+       titleTextDirection = null,
+       descriptionTextDirection = null,
+       showcaseKey = key,
+       assert(
+         container != null,
+         'A container widget must be provided with this constructor. If '
+         'default showcase is desired then use Showcase() constructor',
+       ),
+       assert(
+         targetTooltipGap >= 0,
+         'targetTooltipGap must be greater than 0',
+       ),
+       assert(
+         overlayOpacity >= 0.0 && overlayOpacity <= 1.0,
+         'overlay opacity must be between 0 and 1.',
+       ),
+       assert(
+         onTargetClick == null || disposeOnTap != null,
+         "`disposeOnTap` is required if you're using `onTargetClick`",
+       ),
+       assert(
+         disposeOnTap == null || onTargetClick != null,
+         "`onTargetClick` is required if you're using `disposeOnTap`",
+       ),
+       assert(
+         onBarrierClick == null || disableBarrierInteraction == false,
+         "can't use `onBarrierClick` & `disableBarrierInteraction` property "
+         'at same time',
+       );
 
   /// A key that is unique across the entire app.
   ///
@@ -550,8 +552,9 @@ class _ShowcaseState extends State<Showcase> {
   @override
   void initState() {
     super.initState();
-    _showCaseWidgetManager =
-        ShowcaseService.instance.getScope(scope: _scopeName);
+    _showCaseWidgetManager = ShowcaseService.instance.getScope(
+      scope: _scopeName,
+    );
     ShowcaseController.register(
       id: _uniqueId,
       key: widget.showcaseKey,
@@ -604,7 +607,7 @@ class _ShowcaseState extends State<Showcase> {
           context,
           shouldUpdateOverlay:
               _showCaseWidgetManager.showcaseView.getActiveShowcaseKey ==
-                  widget.showcaseKey,
+              widget.showcaseKey,
         );
     return widget.child;
   }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../models/tooltip_action_config.dart';
 import '../widget/action_widget.dart';
@@ -29,9 +29,9 @@ class ToolTipContent extends StatelessWidget {
     this.descriptionTextDirection,
     super.key,
   }) : assert(
-          title != null || description != null,
-          'Either title or description must be provided',
-        );
+         title != null || description != null,
+         'Either title or description must be provided',
+       );
 
   final String? title;
   final TextAlign titleTextAlign;
@@ -65,7 +65,8 @@ class ToolTipContent extends StatelessWidget {
         alignment: titleAlignment,
         textColor: textColor,
         textDirection: titleTextDirection,
-        textStyle: titleTextStyle ??
+        textStyle:
+            titleTextStyle ??
             textTheme.titleLarge?.merge(TextStyle(color: textColor)),
       );
     }
@@ -80,7 +81,8 @@ class ToolTipContent extends StatelessWidget {
         alignment: descriptionAlignment,
         textColor: textColor,
         textDirection: descriptionTextDirection,
-        textStyle: descTextStyle ??
+        textStyle:
+            descTextStyle ??
             textTheme.titleSmall?.merge(TextStyle(color: textColor)),
       );
     }
